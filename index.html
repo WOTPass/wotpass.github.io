@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WOT Battle Pass XXI Calculator</title>
+    <title>WOT Battle Pass: Christmas Conspiracy Calculator</title>
 
     <meta name="description" content="World of Tanks Battle Pass Season XXI and Dune event calculator. Track your daily progress and battles needed to finish the event.">
     <meta name="keywords" content="World of Tanks, WOT, calculator, Battle Pass, Dune, points, progress, event, player, tanks">
@@ -55,13 +55,12 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                        <!-- Wybór wydarzenia -->
                         <div id="event-buttons" class="flex flex-wrap justify-center lg:justify-start gap-2">
                             <button
-                                id="btn-battlepass21"
+                                id="btn-christmasconspiracy"
                                 class="px-4 py-2.5 sm:px-3.5 sm:py-2 text-base font-bold rounded-lg transition-all duration-200 bg-red-600 text-white shadow-lg"
-                                data-event="battlepass21">
-                                Battle Pass XXI
+                                data-event="christmasconspiracy">
+                                Christmas Conspiracy
                             </button>
                             <button
                                 id="btn-battlepassdune"
@@ -653,6 +652,17 @@
                     EU: [new Date('2026/11/05 05:30:00 UTC+1'), new Date('2026/11/16 04:30:00 UTC+1')],
                 },
             },
+            christmasconspiracy: {
+                title: 'Battle Pass: Christmas Conspiracy Calculator',
+                mode: 'Marathon',
+                totalPoint: 2500,
+                timespan: {
+                    ASIA: [new Date('2026/12/17 22:30:00 UTC+8'), new Date('2027/01/11 03:00:00 UTC+8')],
+                    CN: [new Date('2026/12/17 19:30:00 UTC+8'), new Date('2027/01/11 06:00:00 UTC+8')],
+                    US: [new Date('2026/12/18 10:30:00 UTC-8'), new Date('2027/01/11 10:00:00 UTC-8')],
+                    EU: [new Date('2026/12/18 05:30:00 UTC+1'), new Date('2027/01/11 07:00:00 UTC+1')],
+                },
+            },
         };
 
         const STORAGE_KEY = 'wot_calculator_state_v2';
@@ -664,7 +674,7 @@
         const MISSION_POINTS = [0, 10, 25, 45, 70];
         const VALID_SERVERS = ['EU', 'US', 'ASIA', 'CN'];
 
-        let activeEventId = 'battlepass21';
+        let activeEventId = 'christmasconspiracy';
         let currentServer = 'EU';
         let daysPerWeek = 7;
         let dailyMissions = 4;
@@ -786,7 +796,11 @@
                     }
                 }
                 if (!saved) return;
-                if (saved.activeEventId && eventData[saved.activeEventId]) activeEventId = saved.activeEventId;
+                if (saved.activeEventId === 'battlepass21') {
+                    activeEventId = 'christmasconspiracy';
+                } else if (saved.activeEventId && eventData[saved.activeEventId]) {
+                    activeEventId = saved.activeEventId;
+                }
                 if (VALID_SERVERS.includes(saved.currentServer)) currentServer = saved.currentServer;
                 daysPerWeek = clamp(Number(saved.daysPerWeek) || 7, 1, 7);
                 dailyMissions = clamp(Number(saved.dailyMissions) || 0, 0, 4);
